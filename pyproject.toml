@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+base_url = "https://dev.mycar.kz"
+timeout = 120
+addopts = "--alluredir=allure-results --clean-alluredir"

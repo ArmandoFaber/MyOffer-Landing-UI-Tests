@@ -4,10 +4,10 @@ class AuthBlock:
         self.page = page
 
     def container(self):
-        return self.page.locator(".modal-content__slot")
+        return self.page.locator("#auth-modal")
 
     def title(self):
-        return self.container().locator("h2")
+        return self.page.get_by_role("heading", name="Авторизация")
 
     def description(self):
         return self.container().locator(".text-body2.mb-6")
@@ -72,13 +72,11 @@ class AuthBlock:
     def resend_button(self):
         return self.verify_container().get_by_role("button", name="Выслать повторно код")
 
-    # === Actions ===
     def enter_code(self, code: str):
         for i, digit in enumerate(code):
             self.code_input(i).fill(digit)
 
     def enter_code_slow(self, code: str):
-        # если вдруг автофокус/переход между полями
         for i, digit in enumerate(code):
             self.code_input(i).click()
             self.code_input(i).fill(digit)

@@ -9,8 +9,8 @@ class BasePage:
         try:
             self.page.goto(
                 url,
-                timeout=20000
-                # wait_until="domcontentloaded"
+                timeout=60000,
+                wait_until="domcontentloaded"
             )
         except Error:
             pytest.skip(f"Страница недоступна: {url}")

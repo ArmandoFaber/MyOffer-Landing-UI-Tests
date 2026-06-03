@@ -18,6 +18,19 @@ class JoinAuctionModal:
     def city_input(self):
         return self.container().get_by_label("Город")
 
+    def dropdown(self):
+        return self.page.locator(r"body > div.fixed.bg-neutral-base-container.rounded-2xl.shadow-xl.max-h-\[280px\]"
+                                 r".dropdown-scroll.overflow-auto")
+
+    def city_item(self, index):
+        return self.dropdown().locator("> div").nth(index)
+
+    def category_input(self):
+        return self.container().get_by_label("Кем вы являетесь?")
+
+    def category_item(self, index):
+        return self.dropdown().locator("> div").nth(index)
+
     def promo_input(self):
         return self.container().get_by_label("Промокод")
 
@@ -29,35 +42,6 @@ class JoinAuctionModal:
 
     def button(self):
         return self.container().get_by_role("button", name="Далее")
-
-class CityModal:
-
-    def __init__(self, page):
-        self.page = page
-
-    # контейнер
-    def cities_container(self):
-        return self.page.locator(".auction-modal")
-
-    # заголовок
-    def cities_title(self):
-        return self.cities_container().get_by_text("Город")
-
-    # поиск
-    def search_input(self):
-        return self.cities_container().get_by_label("Поиск")
-
-    # все города
-    def city_items(self):
-        return self.cities_container().locator("span")
-
-    # конкретный город
-    def city_item(self, name: str):
-        return self.cities_container().get_by_text(name)
-
-    # выбор города
-    def select_city(self, name: str):
-        self.city_item(name).click()
 
 
 class OfferModal:
@@ -74,8 +58,36 @@ class OfferModal:
     def content(self):
         return self.container().locator(".overflow-y-auto")
 
+    def scroll_content_to_bottom(self):
+        self.container().evaluate("""modal => {
+            const scrollable = modal.querySelector('.overflow-y-auto')
+                || [...modal.querySelectorAll('*')].find(el => el.scrollHeight > el.clientHeight);
+
+            if (!scrollable) {
+                throw new Error('Scrollable offer content was not found');
+            }
+
+            scrollable.scrollTo(0, scrollable.scrollHeight);
+            scrollable.dispatchEvent(new Event('scroll', { bubbles: true }));
+        }""")
+
     def accept_button(self):
         return self.container().get_by_role("button", name="Согласен")
 
     def progress_bar(self):
         return self.container().locator(".progress-line")
+
+    def success_title(self):
+        return self.container().get_by_text("Ваша заявка принята!")
+
+    def success_text(self):
+        return self.container().get_by_text("Свяжемся с вами в течение 3 рабочих дней").nth(1)
+
+    def success_icon(self):
+        return self.container().locator("svg").nth(1)
+
+    def success_close_button(self):
+        return self.container().get_by_role("button", name="Закрыть")
+
+    def close_icon_button(self):
+        return self.container().get_by_role("button").filter(has=self.page.locator("svg"))

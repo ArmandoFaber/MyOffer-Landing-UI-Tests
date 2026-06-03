@@ -7,7 +7,6 @@ from blocks.landing_blocks.prewiev_lots_block import PreviewLots
 from blocks.landing_blocks.docs_block import DocsBlock
 from pages.base_page import BasePage
 from blocks.join_auction_block.join_form import JoinAuctionModal
-from blocks.join_auction_block.join_form import CityModal
 from blocks.join_auction_block.join_form import OfferModal
 
 class LandingPage(BasePage):
@@ -23,7 +22,6 @@ class LandingPage(BasePage):
         self.docs = DocsBlock(page)
         self.faq = FAQBlock(page)
         self.auction_form = JoinAuctionModal(page)
-        self.auction_form_cities = CityModal(page)
         self.auction_form_offer = OfferModal(page)
 
     def open(self):

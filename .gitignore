@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# Test and report artifacts
+allure-results/
+allure-report/
+test-results/
+playwright-report/
+trace.zip
+*.webm
+*.mp4
+*.png
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+

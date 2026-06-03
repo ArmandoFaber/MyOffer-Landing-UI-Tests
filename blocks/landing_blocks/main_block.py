@@ -25,7 +25,7 @@ class MainBlock:
         return self.info_block().locator("p")
 
     def button(self):
-        return self.button_block().get_by_role("button")
+        return self.container().get_by_role("button", name="Участвовать в аукционе")
 
     def button_text(self):
         return self.button().locator("p")
